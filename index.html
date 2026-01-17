@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AWS Solutions Architect Certification & Job Readiness Exams</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Five full length AWS Solutions Architect Associate practice exams with 500 unique questions, diagnostic scoring and job readiness focus." />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #10172f;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.1);
+      --accent-strong: #16a34a;
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-soft: rgba(148, 163, 184, 0.25);
+      --danger: #f97373;
+      --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.9);
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #020617 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.96), rgba(2, 6, 23, 0.85));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 20% 0, #38bdf8, #4f46e5 45%, #22c55e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.8);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .nav-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-muted);
+    }
+
+    .nav-button {
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #020617;
+      font-weight: 600;
+      box-shadow: 0 14px 40px rgba(34, 197, 94, 0.5);
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .nav-button span {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .nav-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 50px rgba(34, 197, 94, 0.7);
+    }
+
+    .nav-button:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.55);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .section {
+      padding: 40px 16px;
+    }
+
+    .section.hero {
+      padding-top: 32px;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.25fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-inner {
+        padding-inline: 14px;
+      }
+      .section {
+        padding-inline: 14px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 25% 0, #22c55e, #16a34a 55%, #15803d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+      color: #022c22;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4vw, 36px);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #38bdf8, #22c55e, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 12px;
+    }
+
+    .meta-pill {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-pill strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-primary {
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #020617;
+      font-weight: 600;
+      box-shadow: 0 16px 45px rgba(34, 197, 94, 0.6);
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .hero-primary small {
+      font-size: 11px;
+      opacity: 0.82;
+    }
+
+    .hero-secondary {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .hero-footnote {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-footnote span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.18), transparent 55%),
+                  var(--bg-alt);
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .hero-card-tag {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .stat-card {
+      background: rgba(15, 23, 42, 0.92);
+      border-radius: 12px;
+      padding: 9px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .hero-progress {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-progress-bar {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .hero-progress-fill {
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #38bdf8);
+    }
+
+    .hero-badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      color: var(--accent);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-badge strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .section-intro {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 12px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.8);
+      font-size: 13px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 860px) {
+      .two-column {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .list {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .list-item {
+      display: flex;
+      gap: 8px;
+    }
+
+    .list-marker {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: var(--accent);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .list-text strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .test-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .test-step {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    .test-step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+      font-size: 12px;
+    }
+
+    .test-step-label {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .test-step-tag {
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .divider {
+      height: 1px;
+      width: 100%;
+      background: radial-gradient(circle, rgba(148, 163, 184, 0.6), transparent 65%);
+      margin: 28px 0 20px;
+      opacity: 0.6;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .cta-band {
+      margin-top: 20px;
+      padding: 16px 14px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at left, rgba(34, 197, 94, 0.15), transparent 55%),
+                  rgba(15, 23, 42, 0.96);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .cta-band p {
+      color: var(--text-muted);
+      max-width: 520px;
+    }
+
+    .faq {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 780px) {
+      .faq {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .faq-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    .faq-item h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    footer {
+      padding: 20px 16px 26px;
+      border-top: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(2, 6, 23, 0.96);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-link {
+      opacity: 0.85;
+    }
+
+    .footer-link:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div class="brand-text">
+            <div class="brand-title">Skilleo</div>
+            <div class="brand-subtitle">The Cloud Skills Boost Academy</div>
+          </div>
+        </div>
+        <div class="nav-cta">
+          <div class="nav-pill">AWS SAA C03 Practice Exams</div>
+          <a href="https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-practice-exam/?couponCode=SKILLEO" class="nav-button" target="_blank" rel="noopener">
+            Go to Udemy
+            <span>Secure checkout</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section hero" id="top">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="eyebrow">
+                <div class="eyebrow-dot">AWS</div>
+                Exam practice for real cloud roles
+              </div>
+
+              <h1 class="hero-title">
+                AWS Solutions Architect Certification
+                <span>&amp; Job Readiness Exams</span>
+              </h1>
+
+              <p class="hero-subtitle">
+                Five full length practice exams with 500 unique questions built to match the AWS Solutions Architect Associate blueprint so you can measure exam day readiness and job readiness in one place.
+              </p>
+
+              <div class="hero-meta">
+                <div class="meta-pill">
+                  <strong>5</strong> full mock exams
+                </div>
+                <div class="meta-pill">
+                  <strong>500</strong> total questions
+                </div>
+                <div class="meta-pill">
+                  <strong>3 hours</strong> per test
+                </div>
+                <div class="meta-pill">
+                  Updated <strong>2026</strong>
+                </div>
+              </div>
+
+              <div class="hero-cta-row">
+                <a href="https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-practice-exam/?couponCode=SKILLEO" class="hero-primary" target="_blank" rel="noopener">
+                  Start the first diagnostic exam
+                  <small>Hosted on Udemy</small>
+                </a>
+
+                <button class="hero-secondary" onclick="document.getElementById('structure').scrollIntoView({behavior: 'smooth'})">
+                  See how the 5 exams work
+                </button>
+              </div>
+
+              <p class="hero-footnote">
+                Designed for learners who want
+                <span>certification confidence</span>
+                and
+                <span>real cloud architect skills</span>
+                not just answer memorization.
+              </p>
+            </div>
+
+            <aside>
+              <div class="hero-card" aria-label="Exam pack summary">
+                <div class="hero-card-label">Practice exam pack overview</div>
+
+                <div class="hero-card-header">
+                  <div>
+                    <div class="hero-card-title">AWS SAA C03 readiness profile</div>
+                    <div style="font-size:12px;color:var(--text-muted);">
+                      Scenario based questions mapped to the official exam blueprint.
+                    </div>
+                  </div>
+                  <div class="hero-card-tag">
+                    Timed exams
+                  </div>
+                </div>
+
+                <div class="hero-card-grid">
+                  <div class="stat-card">
+                    <div class="stat-label">Coverage</div>
+                    <div class="stat-value">Full blueprint</div>
+                    <div class="stat-sub">All exam domains included</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-label">Question style</div>
+                    <div class="stat-value">Scenario first</div>
+                    <div class="stat-sub">Architect real workloads</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-label">Explanations</div>
+                    <div class="stat-value">Deep dives</div>
+                    <div class="stat-sub">Why each answer works</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-label">Scoring</div>
+                    <div class="stat-value">Diagnostic</div>
+                    <div class="stat-sub">Spot gaps per domain</div>
+                  </div>
+                </div>
+
+                <div class="hero-card-bottom">
+                  <div class="hero-progress">
+                    <div class="hero-progress-bar">
+                      <div class="hero-progress-fill"></div>
+                    </div>
+                    <span>Blueprint coverage</span>
+                  </div>
+                  <div class="hero-badge">
+                    <strong>Job ready focus</strong>
+                    <span>IAM, VPC, cost, resilience</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="why">
+        <div class="container">
+          <h2 class="section-title">Why these exams are different</h2>
+          <p class="section-intro">
+            This practice environment is built for serious cloud learners who want more than short quizzes. You work with realistic architectural scenarios, detailed explanations and diagnostic scoring that show exactly where you stand.
+          </p>
+
+          <div class="grid">
+            <div class="card">
+              <h3>Scenario driven questions</h3>
+              <p>
+                Each item is framed as a real workload decision so you practice how cloud architects think about security, networking, cost and resilience instead of memorizing definitions.
+              </p>
+              <div class="pill-row">
+                <div class="pill">Realistic AWS architectures</div>
+                <div class="pill">Production inspired trade offs</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Blueprint aligned coverage</h3>
+              <p>
+                Domain weighting tracks the official SAA C03 exam blueprint so your scores reflect real exam pressure and topic balance across compute, storage, networking and design.
+              </p>
+              <div class="pill-row">
+                <div class="pill">All SAA C03 domains</div>
+                <div class="pill">Balanced difficulty</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Job readiness as a goal</h3>
+              <p>
+                The questions and explanations are written to transfer directly into early career cloud roles so you prepare for technical interviews and on the job tasks at the same time.
+              </p>
+              <div class="pill-row">
+                <div class="pill">Interview style reasoning</div>
+                <div class="pill">Real world patterns</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="two-column">
+            <div>
+              <h2 class="section-title">What you get in the exam pack</h2>
+              <p class="section-intro">
+                You get five timed mock exams that reflect the length and difficulty of the official AWS certification. Each question includes a clear explanation so every attempt turns into targeted revision.
+              </p>
+
+              <div class="list">
+                <div class="list-item">
+                  <div class="list-marker">1</div>
+                  <div class="list-text">
+                    <strong>Five complete practice exams.</strong>
+                    You work through 500 unique questions split into five full length exams. Each test has one hundred questions and a three hour timer so you feel real exam pressure.
+                  </div>
+                </div>
+                <div class="list-item">
+                  <div class="list-marker">2</div>
+                  <div class="list-text">
+                    <strong>High fidelity explanations.</strong>
+                    Every question comes with reasoning for correct and incorrect options so you understand which design patterns work and why they matter for real AWS workloads.
+                  </div>
+                </div>
+                <div class="list-item">
+                  <div class="list-marker">3</div>
+                  <div class="list-text">
+                    <strong>Diagnostic readiness scoring.</strong>
+                    Results highlight strengths and gaps across the exam domains so you can adjust study plans instead of guessing when to schedule the real test.
+                  </div>
+                </div>
+                <div class="list-item">
+                  <div class="list-marker">4</div>
+                  <div class="list-text">
+                    <strong>Lifetime access and updates.</strong>
+                    You keep access as the service evolves so you can come back for revision, team upskilling or later exam retakes without worrying about expiry dates.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="structure">
+              <h2 class="section-title">How the five exams are structured</h2>
+              <p class="section-intro">
+                Each exam has a specific purpose so you move from baseline assessment to final simulation with full clarity on your progress.
+              </p>
+
+              <div class="test-flow">
+                <div class="test-step">
+                  <div class="test-step-header">
+                    <span class="test-step-label">Test 1 &mdash; Diagnostic</span>
+                    <span class="test-step-tag">Baseline</span>
+                  </div>
+                  <p>
+                    A mixed difficulty assessment across all domains that gives your starting point. Do not worry about the score here. Use it to find your weak areas.
+                  </p>
+                </div>
+                <div class="test-step">
+                  <div class="test-step-header">
+                    <span class="test-step-label">Test 2 &mdash; Scenario heavy</span>
+                    <span class="test-step-tag">Reasoning</span>
+                  </div>
+                  <p>
+                    Scenario focused questions that build architectural decision making across IAM, VPC design, cost control and resilience in realistic AWS environments.
+                  </p>
+                </div>
+                <div class="test-step">
+                  <div class="test-step-header">
+                    <span class="test-step-label">Test 3 &mdash; Mixed coverage</span>
+                    <span class="test-step-tag">Depth</span>
+                  </div>
+                  <p>
+                    A balanced mix of the full blueprint so you strengthen consistency and reinforce services that are easy to overlook during study.
+                  </p>
+                </div>
+                <div class="test-step">
+                  <div class="test-step-header">
+                    <span class="test-step-label">Test 4 &mdash; Alternate phrasing</span>
+                    <span class="test-step-tag">Resilience</span>
+                  </div>
+                  <p>
+                    Different wording and angle on similar topics to prevent overfitting to a single question style and prepare you for curveball items on the real exam.
+                  </p>
+                </div>
+                <div class="test-step">
+                  <div class="test-step-header">
+                    <span class="test-step-label">Test 5 &mdash; Final simulation</span>
+                    <span class="test-step-tag">Readiness</span>
+                  </div>
+                  <p>
+                    A final timed run that mirrors real exam conditions. When you can pass this test consistently while managing time, you are ready to book the official SAA C03.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-band">
+            <p>
+              When your diagnostic scores stabilize across all domains you avoid both under preparation and endless over study. Use the exams to decide when you are truly ready.
+            </p>
+            <a href="https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-practice-exam/?couponCode=SKILLEO" class="hero-primary" target="_blank" rel="noopener">
+              Enroll on Udemy now
+              <small>Get instant access to all 5 exams</small>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="who">
+        <div class="container">
+          <h2 class="section-title">Who this exam pack is for</h2>
+          <p class="section-intro">
+            The questions are written for serious learners who want a career in cloud architecture, not only a badge. If you want a realistic preview of AWS work this is built for you.
+          </p>
+
+          <div class="grid">
+            <div class="card">
+              <h3>First time SAA candidates</h3>
+              <p>
+                If you are preparing for your first attempt these exams give you a safe environment to calibrate performance before paying for the official test.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Cloud engineers in training</h3>
+              <p>
+                If you are already learning AWS services these questions push you to combine them into complete solutions that match how real systems are designed.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Teams and upskilling programs</h3>
+              <p>
+                Organizations can use the diagnostic scores to shape targeted training rather than sending everyone through generic content with no visibility on real readiness.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="instructor">
+        <div class="container">
+          <h2 class="section-title">Built by Skilleo</h2>
+          <p class="section-intro">
+            Skilleo focuses on hands on paths for cloud, security and automation that bridge the gap between learning and work. The same approach powers this exam pack for AWS Solutions Architect.
+          </p>
+
+          <div class="two-column">
+            <div>
+              <div class="card">
+                <h3>The Cloud Skills Boost Academy</h3>
+                <p>
+                  Skilleo programs combine practice, skill checks and portfolio work so learners do not just understand concepts. They can demonstrate real capability to hiring teams from the first day on the job.
+                </p>
+                <div class="pill-row">
+                  <div class="pill">Cloud and automation focus</div>
+                  <div class="pill">Job readiness outcomes</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="faq">
+                <div class="faq-item">
+                  <h3>Where do the exams run</h3>
+                  <p>
+                    All practice tests are hosted on Udemy. You enroll once and access the complete exam pack from your Udemy account on web and mobile.
+                  </p>
+                </div>
+                <div class="faq-item">
+                  <h3>Do I get updates</h3>
+                  <p>
+                    Yes. When the content is updated for the latest service changes or exam tweaks you receive the new material with no extra purchase required.
+                  </p>
+                </div>
+                <div class="faq-item">
+                  <h3>Is this official AWS content</h3>
+                  <p>
+                    This is an independent practice resource created by Skilleo. It aligns with the public exam blueprint but is not affiliated with Amazon Web Services.
+                  </p>
+                </div>
+                <div class="faq-item">
+                  <h3>Can I retake the tests</h3>
+                  <p>
+                    You can retake the exams as many times as you like. Many learners use early runs for diagnosis then repeat after focused study to confirm progress.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-band" style="margin-top:24px;">
+            <p>
+              Ready to see how close you are to a passing score on the real exam and where to focus next. Start with the diagnostic exam today and track your progress through all five tests.
+            </p>
+            <a href="https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-practice-exam/?couponCode=SKILLEO" class="hero-primary" target="_blank" rel="noopener">
+              Take the diagnostic exam
+              <small>Begin with Test 1 today</small>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>
+          &copy; <span id="year"></span> Skilleo. All rights reserved.
+        </div>
+        <div class="footer-links">
+          <a href="#top" class="footer-link">Back to top</a>
+          <a href="https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-practice-exam/?couponCode=SKILLEO" target="_blank" rel="noopener" class="footer-link">
+            View course on Udemy
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
