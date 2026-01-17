@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   web:
-    image: ghcr.io/f2ka07/skilleo-landing:latest
+    image: ghcr.io/f2ka07/aws-certified-solutions-architect-certification:latest
     container_name: skilleo-landing
     ports:
       - "8080:80"
