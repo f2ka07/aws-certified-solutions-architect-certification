@@ -4,19 +4,44 @@ AWS Solutions Architect Certification practice exam landing page containerized w
 
 ## Local Development
 
-### Build the Docker image:
-```bash
-docker build -t skilleo-landing .
-```
+### Using Docker Compose (Pulls from GitHub Container Registry - built by GitHub Actions):
 
-### Run the container:
+**Start the service:**
 ```bash
-docker run -d -p 8080:80 --name skilleo-landing skilleo-landing
+docker-compose up -d
 ```
 
 The page will be available at `http://localhost:8080`
 
-### Stop and remove the container:
+The docker-compose.yml automatically pulls the image built and pushed by GitHub Actions to GitHub Container Registry (ghcr.io). No configuration needed!
+
+### Stop the container:
+```bash
+docker-compose down
+```
+
+### View logs:
+```bash
+docker-compose logs -f
+```
+
+### Alternative: Build locally instead
+
+If you want to build locally instead of pulling from Docker Hub, change the `docker-compose.yml` to use `build:` instead of `image:`.
+
+### Alternative: Using Docker directly
+
+#### Build the Docker image:
+```bash
+docker build -t skilleo-landing .
+```
+
+#### Run the container:
+```bash
+docker run -d -p 8080:80 --name skilleo-landing skilleo-landing
+```
+
+#### Stop and remove the container:
 ```bash
 docker stop skilleo-landing
 docker rm skilleo-landing
@@ -24,14 +49,7 @@ docker rm skilleo-landing
 
 ## GitHub Actions Deployment
 
-The workflow automatically builds and pushes the Docker image to Docker Hub on pushes to `main` or `master` branches.
-
-### Required Secrets
-
-Add these secrets to your GitHub repository (Settings → Secrets and variables → Actions):
-
-- `DOCKER_USERNAME`: Your Docker Hub username
-- `DOCKER_PASSWORD`: Your Docker Hub password or access token
+The workflow automatically builds and pushes the Docker image to **GitHub Container Registry (ghcr.io)** on pushes to `main` or `master` branches. No additional secrets needed - uses `GITHUB_TOKEN` automatically.
 
 ### Workflow Features
 
@@ -39,12 +57,19 @@ Add these secrets to your GitHub repository (Settings → Secrets and variables 
 - **Build verification** on pull requests (without pushing)
 - **Multi-tag support** (latest, branch name, SHA)
 - **Build caching** for faster builds
+- **Uses GitHub Container Registry** - no external Docker Hub account needed
+
+### Image Location
+
+Images are pushed to: `ghcr.io/f2ka07/aws-certified-solutions-architect-certification/skilleo-landing:latest`
+
+The docker-compose.yml automatically pulls from this location.
 
 ## Using the Image
 
 After deployment, pull and run the image:
 
 ```bash
-docker pull <your-username>/skilleo-landing:latest
-docker run -d -p 8080:80 <your-username>/skilleo-landing:latest
+docker pull ghcr.io/f2ka07/aws-certified-solutions-architect-certification/skilleo-landing:latest
+docker run -d -p 8080:80 ghcr.io/f2ka07/aws-certified-solutions-architect-certification/skilleo-landing:latest
 ```
